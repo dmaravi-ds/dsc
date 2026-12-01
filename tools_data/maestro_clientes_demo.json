@@ -1,0 +1,37 @@
+[
+  {
+    "dni": "00000001",
+    "id_cliente": "CLI-0001",
+    "nombre_trato": "Rosa P."
+  },
+  {
+    "dni": "00000002",
+    "id_cliente": "CLI-0002",
+    "nombre_trato": "Luis M."
+  },
+  {
+    "dni": "00000003",
+    "id_cliente": "CLI-0003",
+    "nombre_trato": "Carmen T."
+  },
+  {
+    "dni": "00000004",
+    "id_cliente": "CLI-0004",
+    "nombre_trato": "Jorge R."
+  },
+  {
+    "dni": "00000005",
+    "id_cliente": "CLI-0005",
+    "nombre_trato": "Ana V."
+  },
+  {
+    "dni": "00000006",
+    "id_cliente": "CLI-0006",
+    "nombre_trato": "Pedro S."
+  },
+  {
+    "dni": "00000007",
+    "id_cliente": "CLI-0007",
+    "nombre_trato": "Lucía G."
+  }
+]

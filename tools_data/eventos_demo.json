@@ -1,0 +1,35 @@
+[
+  {
+    "codigo_evento": "EVT-2026-001",
+    "dni": "00000000",
+    "tipo_evento": "SALDO_INSUFICIENTE",
+    "descripcion": "Una transaccion fue rechazada por saldo insuficiente.",
+    "fecha": "2026-11-29",
+    "dias_desde_evento": 1,
+    "prioridad": "Alta",
+    "accion_sugerida": "Evaluar elegibilidad para adelanto de sueldo.",
+    "requiere_revision_humana": true
+  },
+  {
+    "codigo_evento": "EVT-2026-002",
+    "dni": "11111111",
+    "tipo_evento": "NOMINA_INGRESADA",
+    "descripcion": "Se registro una nomina recurrente.",
+    "fecha": "2026-11-28",
+    "dias_desde_evento": 2,
+    "prioridad": "Media",
+    "accion_sugerida": "Validar ofertas vigentes para adelanto de sueldo.",
+    "requiere_revision_humana": true
+  },
+  {
+    "codigo_evento": "EVT-2026-003",
+    "dni": "22222222",
+    "tipo_evento": "COMPRA_INTERNACIONAL",
+    "descripcion": "Se registraron compras recurrentes en el extranjero.",
+    "fecha": "2026-11-24",
+    "dias_desde_evento": 6,
+    "prioridad": "Media",
+    "accion_sugerida": "Evaluar beneficios de una tarjeta orientada a viajes.",
+    "requiere_revision_humana": true
+  }
+]

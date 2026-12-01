@@ -1,0 +1,47 @@
+[
+  {
+    "id_cliente": "CLI-0001",
+    "id_campana": "CMP-202611-CE",
+    "tono": "formal",
+    "beneficios_clave": [
+      "Cuotas fijas mensuales",
+      "Sin comisión de desembolso ni de evaluación",
+      "Pagos anticipados sin penalidad"
+    ],
+    "insight_cliente": "Busca ordenar sus pagos en una sola cuota mensual",
+    "objecion_probable": "No quiere endeudarse más",
+    "respuesta_sugerida": "Puede elegir un monto menor y adelantar pagos sin penalidad",
+    "cta": "Agendar la validación de identidad e ingresos",
+    "fuente_beneficios": "03_BancAnalytics_Credito_Efectivo.pdf"
+  },
+  {
+    "id_cliente": "CLI-0002",
+    "id_campana": "CMP-202611-TC",
+    "tono": "formal",
+    "beneficios_clave": [
+      "4 accesos al año a salas VIP",
+      "Seguro de viaje incluido",
+      "2% de cashback en supermercados y grifos"
+    ],
+    "insight_cliente": "Viaja 1 o 2 veces al año y consume en grifos",
+    "objecion_probable": "La membresía anual",
+    "respuesta_sugerida": "La membresía se exonera con S/ 3,000 de consumo al año",
+    "cta": "Aceptar el upgrade y activar la tarjeta virtual en la App",
+    "fuente_beneficios": "02_BancAnalytics_Tarjeta_de_Credito.pdf"
+  },
+  {
+    "id_cliente": "CLI-0003",
+    "id_campana": "CMP-202611-CE",
+    "tono": "cercano",
+    "beneficios_clave": [
+      "Desembolso inmediato en la App",
+      "Cuotas fijas mensuales",
+      "Sin documentación adicional por ser oferta aprobada"
+    ],
+    "insight_cliente": "Recibe su sueldo en BancAnalytics",
+    "objecion_probable": "Prefiere pensarlo",
+    "respuesta_sugerida": "La oferta está vigente unos días; puede elegir un monto menor",
+    "cta": "Confirmar monto y plazo para el desembolso",
+    "fuente_beneficios": "03_BancAnalytics_Credito_Efectivo.pdf"
+  }
+]

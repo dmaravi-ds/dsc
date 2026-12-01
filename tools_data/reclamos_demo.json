@@ -1,0 +1,22 @@
+[
+  {
+    "codigo_reclamo": "REC-2026-001",
+    "dni": "00000000",
+    "tipo": "Cobro de membresia",
+    "descripcion": "Cobro de membresia no reconocido en el estado de cuenta.",
+    "fecha": "2026-11-20",
+    "estado": "Resuelto",
+    "respuesta": "Se verifico el cobro y se aprobo la devolucion.",
+    "monto_pagado": 45.0
+  },
+  {
+    "codigo_reclamo": "REC-2026-002",
+    "dni": "11111111",
+    "tipo": "Transaccion rechazada",
+    "descripcion": "La compra fue rechazada pese a haber saldo disponible.",
+    "fecha": "2026-11-27",
+    "estado": "En revision",
+    "respuesta": "El caso esta siendo revisado por el area correspondiente.",
+    "monto_pagado": 0.0
+  }
+]
