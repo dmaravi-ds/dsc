@@ -12,3 +12,4 @@ azure-identity
 chromadb==1.5.9
 pypdf
 pandas
+pydantic
