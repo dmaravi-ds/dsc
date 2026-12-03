@@ -1,7 +1,7 @@
 [
   {
     "id_cliente": "CLI-0001",
-    "id_campana": "CMP-202611-CE",
+    "id_campana": "CMP-202612-CE",
     "tono": "formal",
     "beneficios_clave": [
       "Cuotas fijas mensuales",
@@ -16,7 +16,7 @@
   },
   {
     "id_cliente": "CLI-0002",
-    "id_campana": "CMP-202611-TC",
+    "id_campana": "CMP-202612-TC",
     "tono": "formal",
     "beneficios_clave": [
       "4 accesos al año a salas VIP",
@@ -31,7 +31,7 @@
   },
   {
     "id_cliente": "CLI-0003",
-    "id_campana": "CMP-202611-CE",
+    "id_campana": "CMP-202612-CE",
     "tono": "cercano",
     "beneficios_clave": [
       "Desembolso inmediato en la App",
