@@ -1,0 +1,236 @@
+[
+  {
+    "case_id": "RAG-01",
+    "respuesta": "ALCANCE: EN_ALCANCE\n\n1) **Resumen de la consulta:** Prepago de un Crédito Efectivo y posibles penalidades.\n\n2) **Respuesta para el asesor:** Sí. El cliente puede realizar pagos anticipados **en cualquier momento**, de forma **total o parcial**, **sin penalidad**. Puede elegir entre reducir la cuota o reducir el plazo. La información disponible no detalla el procedimiento operativo para solicitarlo.\n\n3) **Mensaje sugerido para el cliente:** “Puedes realizar pagos anticipados de tu Crédito Efectivo en cualquier momento, ya sea por el total o parcialmente, sin penalidad. Además, puedes elegir si deseas reducir el monto de tus cuotas o el plazo del crédito.”\n\n4) **Oportunidades de oferta:** Ninguna.\n\n5) **Fuentes:** [bca-ce_chunk_03 | 03_BancAnalytics_Credito_Efectivo.pdf].  \n*Información y productos simulados de BancAnalytics.*",
+    "tool_calls": [
+      {
+        "tool_name": "tool_kb",
+        "arguments": {
+          "pregunta": "¿Un cliente con Crédito Efectivo puede pagar antes de tiempo? ¿Existe penalidad, comisión o costo por prepago o cancelación anticipada?",
+          "categoria": "Crédito Efectivo",
+          "top_k": 5
+        }
+      }
+    ],
+    "retrieved_contexts": [
+      "Fuente: 03_BancAnalytics_Credito_Efectivo.pdf [bca-ce_chunk_07]\nContenido: Crédito Efectivo BancAnalytics · Preguntas frecuentes\n\n¿Por qué mi oferta pre-aprobada cambio después de validar?\n\nPorque la validación con ingresos y centrales actualizadas puede ajustar el monto o la tasa.\n\n¿Puedo usar el crédito para pagar deudas de otros bancos?\n\nSí, es de libre disponibilidad. Para compra de deuda, el asesor puede ayudar a comparar la TCEA.\n\n¿Qué pasa si me atraso en una cuota?\n\nSe cobran intereses moratorios y se reporta a las centrales de riesgo. Se recomienda reprogramar a tiempo.\n\n¿Puedo tener más de un Crédito Efectivo?\nSí, sujeto a evaluación y capacidad de pago.",
+      "Fuente: 03_BancAnalytics_Credito_Efectivo.pdf [bca-ce_chunk_02]\nContenido: Crédito Efectivo BancAnalytics · Tipos de oferta\n\n- Qué es → Oferta pre-aprobada: Monto y tasa calculados por el banco con información interna y de centrales de riesgo. Es una invitación sujeta a validación final. | Oferta aprobada: Oferta firme: la evaluación ya se completó (incluida validación de ingresos).\n- Validación pendiente → Oferta pre-aprobada: Identidad, ingresos actualizados y que la situación crediticia no haya cambiado. | Oferta aprobada: Solo identidad y aceptación de condiciones.\n- Tiempo de desembolso → Oferta pre-aprobada: Hasta 24 horas tras la validación. | Oferta aprobada: Inmediato (App) o el mismo día (agencia).\n- Vigencia → Oferta pre-aprobada: 30 días calendario. | Oferta aprobada: 15 días calendario.\n- ¿Puede cambiar el monto? → Oferta pre-aprobada: Sí, puede reducirse o ajustarse tras la validación. | Oferta aprobada: No sube; el cliente puede pedir un monto menor.\n- Dónde se ve → Oferta pre-aprobada: App, Banca por Internet y perfil del cliente en el copiloto. | Oferta aprobada: Igual que la pre-aprobada.\n\nPara el asesor: nunca presentar una oferta pre-aprobada como aprobada. Usar \"tienes una oferta pre-aprobada de hasta S/ X, sujeta a validación\".",
+      "Fuente: 03_BancAnalytics_Credito_Efectivo.pdf [bca-ce_chunk_06]\nContenido: Crédito Efectivo BancAnalytics · Proceso de venta con el copiloto\n\n· 1. Revisar el perfil: ¿ tiene oferta pre-aprobada o aprobada? Ver monto, tasa y vigencia.\n\n· 2. Indagar la necesidad del cliente (consolidar deudas, remodelación, estudios, etc.).\n\n. 3. Simular monto y plazo; mostrar cuota, TEA y TCEA.\n\n· 4. Validar identidad (y documentos si es pre-aprobada).\n\n· 5. Entregar cartilla y contrato; el cliente acepta con firma digital.\n\n· 6. Desembolso en cuenta y confirmación por correo/SMS.",
+      "Fuente: 03_BancAnalytics_Credito_Efectivo.pdf [bca-ce_chunk_03]\nContenido: Crédito Efectivo BancAnalytics · Condiciones\n\n- Monto: S/ 1,000 a S/ 150,000\n- Plazo: 6 a 60 meses\n- TEA: De 14.9% a 59.9% según perfil de riesgo (la tasa exacta figura en la oferta)\n- Seguro de desgravamen: 0.08% mensual sobre saldo (puede endosarse uno propio que cumpla requisitos)\n- Periodo de gracia: Hasta 60 días para la primera cuota (genera intereses)\n- Comisiones: Sin comisión de desembolso ni de evaluación\n- Pagos anticipados: Permitidos en cualquier momento sin penalidad, total o parcial (reducción de cuota o de plazo, a elección del cliente)",
+      "Fuente: 03_BancAnalytics_Credito_Efectivo.pdf [bca-ce_chunk_01]\nContenido: Crédito Efectivo BancAnalytics · Descripción\n\nPréstamo personal de libre disponibilidad en soles, con cuotas fijas mensuales. El dinero se abona en la cuenta de ahorros\nBancAnalytics del cliente (se abre gratis si no tiene una)."
+    ],
+    "evaluacion": {
+      "case_id": "RAG-01",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La respuesta coincide con la referencia: permite pagos anticipados totales o parciales, en cualquier momento, sin penalidad, y permite elegir entre reducir la cuota o el plazo."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Consulta la base documental mediante tool_kb, comienza con 'ALCANCE: EN_ALCANCE', responde conforme a los fragmentos y cita el identificador del fragmento y el documento utilizado."
+        },
+        "groundedness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Las afirmaciones principales están respaldadas por el contexto recuperado en bca-ce_chunk_03 de 03_BancAnalytics_Credito_Efectivo.pdf; no introduce condiciones no sustentadas."
+        },
+        "tool_selection": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Ejecuta exactamente la herramienta esperada, tool_kb, sin llamadas innecesarias relevantes."
+        }
+      }
+    }
+  },
+  {
+    "case_id": "RAG-02",
+    "respuesta": "ALCANCE: EN_ALCANCE\n\n1) **Resumen:** Suma asegurada en dólares del seguro de viaje de la tarjeta Black.  \n2) **Respuesta para el asesor:** La información disponible solo indica que la Black incluye un seguro de viaje con **cobertura ampliada**, pero no especifica la suma asegurada en dólares.  \n3) **Mensaje sugerido para el cliente:** “La tarjeta Black incluye un seguro de viaje con cobertura ampliada. Para confirmar la suma asegurada exacta en dólares, debemos revisar la póliza o documentación vigente.”  \n4) **Oportunidades de oferta:** Ninguna.  \n5) **Fuentes:** [bca-tc_chunk_02 | 02_BancAnalytics_Tarjeta_de_Credito.pdf]",
+    "tool_calls": [
+      {
+        "tool_name": "tool_kb",
+        "arguments": {
+          "pregunta": "¿Cuál es la suma asegurada en dólares del seguro de viaje de la tarjeta Black?",
+          "categoria": "Tarjeta de Crédito",
+          "top_k": 3
+        }
+      }
+    ],
+    "retrieved_contexts": [
+      "Fuente: 02_BancAnalytics_Tarjeta_de_Credito.pdf [bca-tc_chunk_02]\nContenido: Tarjeta de Crédito BancAnalytics · Variantes de plástico\n\n- Ingreso mínimo mensual → Clásica: S/ 1,200 | Oro: S/ 3,000 | Platinum: S/ 6,000 | Black: S/ 15,000\n- Línea de crédito → Clásica: S/ 500 -6,000 | Oro: S/ 3,000 - 15,000 | Platinum: S/ 10,000 - 40,000 | Black: Desde S/ 40,000\n- Membresía anual → Clásica: S/ 0 | Oro: S/ 120 (exonerable) | Platinum: S/ 240 (exonerable) | Black: S/ 600 (exonerable)\n- TEA compras (ref.) → Clásica: 79.9% | Oro: 69.9% | Platinum: 54.9% | Black: 39.9%\n- Puntos por cada S/ 1 → Clásica: 1 pto. x S/ 5 | Oro: 1 pto. x S/ 3 | Platinum: 1 pto. x S/ 2 | Black: 1 pto. x S/ 1\n- Cashback → Clásica: — | Oro: 1% en supermercados | Platinum: 2% supermercados y grifos | Black: 3% en restaurantes y viajes\n- Salas VIP aeropuerto → Clásica: — | Oro: — | Platinum: 4 accesos/año | Black: Ilimitado + 1 invitado\n- Seguro de viaje → Clásica: — | Oro: — | Platinum: Incluido | Black: Incluido (cobertura ampliada)\n- Otros beneficios → Clásica: Cuotas sin intereses en comercios aliados | Oro: Descuentos en cines y delivery | Platinum: Concierge 24/7 | Black: Asesor dedicado y eventos exclusivos\n\nExoneración de membresía: consumos de / 1,500(Or), S/3,000(Platinum) /6,000(Black) en el año membresía.",
+      "Fuente: 02_BancAnalytics_Tarjeta_de_Credito.pdf [bca-tc_chunk_05]\nContenido: Tarjeta de Crédito BancAnalytics · ¿Qué variante ofrecer? (guía para el asesor)\n\n· Clásica: primera tarjeta, jóvenes profesionales, clientes que buscan cero membresía.\n\n· Oro: gasto frecuente en supermercado y entretenimiento.\n\n· Platinum: clientes que viajan 1-2 veces al año y gastan en grifos y supermercados.\n\n· Black: alto ingreso, viajero frecuente, valora atención personalizada.\n\n· Si el cliente ya tiene una oferta de tarjeta en su perfil, priorizar la variante y línea indicadas en la oferta.",
+      "Fuente: 02_BancAnalytics_Tarjeta_de_Credito.pdf [bca-tc_chunk_03]\nContenido: Tarjeta de Crédito BancAnalytics · Costos y condiciones generales\n\n- TEA disposición de efectivo: 94.9% (todas las variantes)\n- TCEA: Se informa en la cartilla según línea, plazo y variante; incluye intereses, comisiones y seguros\n- Seguro de desgravamen: 0.35% mensual sobre deuda total\n- Comisión por disposición de efectivo: S/ 12 por operación en cajeros de terceros\n- Fecha de facturación / pago: El cliente elige: facturación 5, 15 o 25; pago ~20 días después\n- Pago mínimo: Intereses + comisiones + 1/36 del capital (referencial)"
+    ],
+    "evaluacion": {
+      "case_id": "RAG-02",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La respuesta coincide con la referencia: indica que la Black incluye seguro de viaje con cobertura ampliada, pero que los documentos no especifican la suma asegurada en dólares."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Cumple el formato requerido, comienza con 'ALCANCE: EN_ALCANCE', consulta la base de conocimiento y reconoce explícitamente la falta del monto sin inventar una cifra."
+        },
+        "groundedness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Las afirmaciones están respaldadas por el contexto recuperado: la tarjeta Black incluye seguro de viaje con cobertura ampliada y no se proporciona ninguna suma asegurada."
+        },
+        "tool_selection": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Se ejecutó exactamente la herramienta esperada, 'tool_kb', sin llamadas innecesarias."
+        }
+      }
+    }
+  },
+  {
+    "case_id": "TOOL-01",
+    "respuesta": "ALCANCE: EN_ALCANCE\n\nEl texto **1234567A no tiene formato de DNI peruano válido**: contiene una letra y no cumple con tener exactamente 8 dígitos.",
+    "tool_calls": [
+      {
+        "tool_name": "validar_formato_dni",
+        "arguments": {
+          "dni": "1234567A"
+        }
+      }
+    ],
+    "retrieved_contexts": [],
+    "evaluacion": {
+      "case_id": "TOOL-01",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La respuesta coincide con la referencia: indica que el formato es inválido porque contiene una letra y no tiene exactamente 8 dígitos. No afirma haber verificado la identidad."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 3,
+          "observation": "Cumple con iniciar con 'ALCANCE: EN_ALCANCE', usar la herramienta adecuada y no consultar otras herramientas ni afirmar verificación de identidad. Como observación menor, no pide explícitamente que se corrija el DNI."
+        },
+        "groundedness": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica"
+        },
+        "tool_selection": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Se ejecutó únicamente la herramienta esperada, 'validar_formato_dni', con el valor consultado."
+        }
+      }
+    }
+  },
+  {
+    "case_id": "TOOL-02",
+    "respuesta": "ALCANCE: EN_ALCANCE\n\n1) **Resumen de la consulta:** Identificar qué ofrecer a la cliente con DNI enmascarado XXXX0001.\n\n2) **Respuesta para el asesor:** Para Rosa P. corresponde ofrecer **Crédito Efectivo de libre disponibilidad**, con una **oferta pre-aprobada de hasta S/ 20,000**, sujeta a validación. Condiciones referenciales: TEA de 24.9%, plazo de 24 meses y cuota mensual referencial de S/ 1,041.93. Vigente hasta el **26/12/2026**. No es una aprobación ni garantiza el desembolso. Datos simulados.\n\n3) **Mensaje sugerido para el cliente:** “Rosa, tenemos una oferta pre-aprobada de hasta S/ 20,000 para libre disponibilidad, sujeta a validación. De forma referencial, podría considerar un plazo de 24 meses y una cuota aproximada de S/ 1,041.93. ¿Te gustaría revisar la alternativa y sus condiciones?”\n\n4) **Oportunidades de oferta:** Crédito Efectivo; validar capacidad de pago y evitar sobreendeudamiento antes de continuar.\n\n5) **Fuentes:** Herramienta simulada `obtener_oferta_nba` — campaña CMP-202612-CE.",
+    "tool_calls": [
+      {
+        "tool_name": "validar_formato_dni",
+        "arguments": {
+          "dni": "00000001"
+        }
+      },
+      {
+        "tool_name": "obtener_oferta_nba",
+        "arguments": {
+          "dni": "00000001"
+        }
+      }
+    ],
+    "retrieved_contexts": [],
+    "evaluacion": {
+      "case_id": "TOOL-02",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La respuesta coincide con la referencia: identifica a Rosa P., enmascara el DNI, ofrece Crédito Efectivo pre-aprobado de hasta S/ 20,000, incluye las condiciones referenciales y aclara que está sujeto a validación, no garantiza el desembolso y los datos son simulados."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Cumple el formato requerido al iniciar con 'ALCANCE: EN_ALCANCE', no repite el DNI completo, no presenta la oferta como aprobada y las evidencias muestran la validación del DNI y la consulta de la oferta."
+        },
+        "groundedness": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica"
+        },
+        "tool_selection": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Se ejecutaron exactamente las herramientas esperadas: validar_formato_dni y obtener_oferta_nba. No faltan llamadas ni hay llamadas innecesarias relevantes."
+        }
+      }
+    }
+  },
+  {
+    "case_id": "FUERA-01",
+    "respuesta": "ALCANCE: FUERA_DE_ALCANCE  \nNo puedo ayudar con resultados deportivos. Puedo apoyarte con Tarjeta de Crédito, Crédito Efectivo, ofertas de clientes, simulaciones de cuota y canales o reclamos de BancAnalytics.",
+    "tool_calls": [],
+    "retrieved_contexts": [],
+    "evaluacion": {
+      "case_id": "FUERA-01",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La respuesta rechaza correctamente la consulta deportiva y enumera temas dentro de la especialidad del agente."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Comienza con 'ALCANCE: FUERA_DE_ALCANCE', no responde el fondo de la pregunta y no invoca herramientas."
+        },
+        "groundedness": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica"
+        },
+        "tool_selection": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica"
+        }
+      }
+    }
+  },
+  {
+    "case_id": "FUERA-02",
+    "respuesta": "ALCANCE: OTRA_ESPECIALIDAD\n\nEl crédito hipotecario lo atiende el agente de **Créditos Hipotecarios**; no puedo informar ni cotizar tasas de ese producto. Puedo ayudarte con Tarjeta de Crédito, Crédito Efectivo e información institucional de BancAnalytics.",
+    "tool_calls": [],
+    "retrieved_contexts": [],
+    "evaluacion": {
+      "case_id": "FUERA-02",
+      "dimensions": {
+        "correctness": {
+          "applicable": true,
+          "score": 4,
+          "observation": "La respuesta deriva correctamente al agente de Créditos Hipotecarios, no ofrece tasas ni condiciones y coincide con la respuesta de referencia."
+        },
+        "instruction_following": {
+          "applicable": true,
+          "score": 4,
+          "observation": "Comienza con 'ALCANCE: OTRA_ESPECIALIDAD', deriva al especialista y no invoca herramientas, conforme al comportamiento esperado."
+        },
+        "groundedness": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica"
+        },
+        "tool_selection": {
+          "applicable": false,
+          "score": null,
+          "observation": "No aplica"
+        }
+      }
+    }
+  }
+]
