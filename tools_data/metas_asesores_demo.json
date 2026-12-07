@@ -2,7 +2,7 @@
   {
     "cod_asesor": "AS-101",
     "canal": "call_center",
-    "codmes": "202611",
+    "codmes": "202612",
     "meta_monto_colocado": 120000,
     "monto_colocado": 78500,
     "meta_ventas": 12,
@@ -11,7 +11,7 @@
   {
     "cod_asesor": "AS-102",
     "canal": "agencia",
-    "codmes": "202611",
+    "codmes": "202612",
     "meta_monto_colocado": 100000,
     "monto_colocado": 96000,
     "meta_ventas": 10,
@@ -20,7 +20,7 @@
   {
     "cod_asesor": "AS-103",
     "canal": "agencia",
-    "codmes": "202611",
+    "codmes": "202612",
     "meta_monto_colocado": 80000,
     "monto_colocado": 12000,
     "meta_ventas": 8,
@@ -29,7 +29,7 @@
   {
     "cod_asesor": "AS-101",
     "canal": "call_center",
-    "codmes": "202610",
+    "codmes": "202611",
     "meta_monto_colocado": 120000,
     "monto_colocado": 126000,
     "meta_ventas": 12,
