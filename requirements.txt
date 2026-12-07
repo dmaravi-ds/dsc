@@ -13,3 +13,6 @@ chromadb==1.5.9
 pypdf
 pandas
 pydantic
+# laboratorio-06 · monitoreo con OpenTelemetry y Application Insights
+microsoft-opentelemetry
+azure-mgmt-applicationinsights
