@@ -7,6 +7,24 @@ from pydantic import BaseModel, Field
 class ChatRequest(BaseModel):
     mensaje: str = Field(min_length=1, max_length=4000, description="Mensaje del asesor.")
     session_id: str | None = Field(default=None, description="Si no se envía, se crea una sesión nueva.")
+    cod_asesor: str | None = Field(default=None, description="Asesor dueño de la sesión (obligatorio si la sesión tiene dueño).")
+
+
+class NuevaSesion(BaseModel):
+    cod_asesor: str = Field(description="Código del asesor (AS-999).")
+    dni: str = Field(description="DNI del cliente que se atiende: una sesión por asesor y cliente.")
+
+
+class ResumenCliente(BaseModel):
+    estado: str
+    cliente: dict
+    estado_ofertas: str
+    mensaje_ofertas: str | None = None
+    ofertas: list[dict]
+    reclamos: dict
+    eventos: dict
+    alertas: list[str]
+    aviso: str
 
 
 class Tokens(BaseModel):

@@ -153,7 +153,7 @@
   <h2>Datos ficticios para probar</h2>
   <table>
     <tr><th>DNI</th><th>Cliente</th><th>Qué devuelve <code>obtener_oferta_nba</code></th></tr>
-    <tr><td>00000001</td><td>Rosa P.</td><td>Crédito Efectivo <b>pre-aprobado</b> de hasta S/ 20,000 (call center)</td></tr>
+    <tr><td>00000001</td><td>Rosa P.</td><td>Crédito Efectivo <b>pre-aprobado</b> de hasta S/ 20,000 (call center). 2.ª oferta: Tarjeta Oro (sin speech). Tiene 1 reclamo en revisión y 1 evento de nómina</td></tr>
     <tr><td>00000002</td><td>Luis M.</td><td>Tarjeta Platinum aprobada, línea S/ 18,000</td></tr>
     <tr><td>00000003</td><td>Carmen T.</td><td>Crédito Efectivo aprobado de S/ 8,000</td></tr>
     <tr><td>00000004</td><td>Jorge R.</td><td>OFERTA_VENCIDA</td></tr>
@@ -161,7 +161,8 @@
     <tr><td>00000006</td><td>Pedro S.</td><td>SIN_OFERTA</td></tr>
     <tr><td>00000007</td><td>Lucía G.</td><td>Tarjeta Oro aprobada, pero el speech da SIN_INSUMOS</td></tr>
   </table>
-  <p>Asesores: <b>AS-101</b> (leads: Rosa P. y Carmen T.; meta en curso), <b>AS-102</b> (cerca de su meta) y <b>AS-103</b> (sin leads). Las fechas se regeneran cada día para que las ofertas sigan vigentes.</p>
+  <p>Asesores: <b>AS-101</b> (leads: Rosa P. y Carmen T.; meta en curso), <b>AS-102</b> (cerca de su meta) y <b>AS-103</b> (sin leads). Las fechas se regeneran cada día para que las ofertas sigan vigentes. Reclamos y eventos fijos también existen para 00000000, 11111111 y 22222222.</p>
+  <p class="nota">La pantalla del front no pasa por el agente: <code>GET /clientes/{dni}/resumen</code> usa las mismas funciones de las tools (<code>resolver_cliente</code>, <code>ofertas_vigentes</code>, <code>consultar_reclamos</code>, <code>consultar_eventos</code>) sin llamar al modelo.</p>
 
   <h2>Reglas que el prompt impone al usar tools</h2>
   <div class="tarjeta">

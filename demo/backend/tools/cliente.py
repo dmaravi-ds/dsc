@@ -54,6 +54,16 @@ def resolver_cliente(dni):
 
 def mejor_oferta(id_cliente):
     """Prioridad 1 entre las ofertas vigentes y pendientes. Devuelve (oferta, None) o (None, respuesta de error)."""
+    ofertas, error = ofertas_vigentes(id_cliente, 1)
+    if error:
+        return None, error
+    return ofertas[0], None
+
+
+def ofertas_vigentes(id_cliente, n=None):
+    """Ofertas vigentes y pendientes ordenadas por prioridad (las n primeras, o todas).
+    Devuelve (lista, None) o (None, respuesta de error). Es la única regla de filtrado: la usan
+    mejor_oferta (tools del agente) y resumen_cliente (pantalla del front)."""
     ofertas, error = leer_fuente(RUTA_OFERTAS)
     if error:
         return None, error
@@ -68,7 +78,8 @@ def mejor_oferta(id_cliente):
     pendientes = [f for f in vigentes if f["estado_gestion"] == "pendiente"]
     if not pendientes:
         return None, respuesta("OFERTA_YA_GESTIONADA", mensaje="La oferta ya fue gestionada; no volver a contactar.")
-    return min(pendientes, key=lambda f: f["prioridad"]), None
+    pendientes.sort(key=lambda f: f["prioridad"])
+    return (pendientes if n is None else pendientes[:n]), None
 
 
 def resumen_oferta(f) -> dict:
@@ -153,6 +164,46 @@ def consultar_eventos(dni, dias=30) -> dict:
         return respuesta("SIN_EVENTOS", cliente=cliente, mensaje=f"No hay eventos en los últimos {dias} días.")
     campos = ("codigo_evento", "tipo_evento", "descripcion", "fecha", "prioridad", "accion_sugerida", "requiere_revision_humana")
     return respuesta("OK", cliente=cliente, periodo_dias=dias, eventos=[{k: e[k] for k in campos} for e in seleccionados])
+
+
+def resumen_cliente(dni) -> dict:
+    """Todo lo que pinta la pantalla de atención en una sola lectura, SIN LLM (endpoint /clientes/{dni}/resumen).
+    Reutiliza las mismas funciones que las tools, así que los datos y los estados son los mismos que ve el agente."""
+    cliente, error = resolver_cliente(dni)
+    if error:
+        return error
+    dni = str(dni).strip()
+
+    ofertas, error_ofertas = ofertas_vigentes(cliente["id_cliente"], 2)
+    insumos, _ = leer_fuente(RUTA_INSUMOS)
+    beneficios = {(i["id_cliente"], i["id_campana"]): i.get("beneficios_clave", []) for i in (insumos or [])}
+    tarjetas = [{**resumen_oferta(f), "prioridad": f["prioridad"],
+                 "prob_cierre_solo_asesor": f"{f['prob_cierre']:.0%}",
+                 "beneficios_clave": beneficios.get((f["id_cliente"], f["id_campana"]), []),
+                 "textos_obligatorios": textos_obligatorios(f)} for f in (ofertas or [])]
+
+    reclamos = consultar_reclamos(dni)
+    eventos = consultar_eventos(dni, 30)
+
+    alertas = []
+    for r in reclamos.get("reclamos", []):
+        if r["estado"].lower() != "resuelto":
+            alertas.append(f"Reclamo {r['codigo_reclamo']} en revisión: {r['tipo']}.")
+    for t in tarjetas:
+        if t["tipo_oferta"] == "pre-aprobada":
+            alertas.append(f"{t['producto']}: oferta pre-aprobada, sujeta a validación de identidad e ingresos.")
+    for e in eventos.get("eventos", []):
+        if e["prioridad"] == "Alta":
+            alertas.append(f"Evento de prioridad alta: {e['descripcion']}")
+
+    return respuesta(
+        "OK", cliente={"nombre_trato": cliente["nombre_trato"], "dni": cliente["dni"]},
+        estado_ofertas=error_ofertas["estado"] if error_ofertas else "OK",
+        mensaje_ofertas=error_ofertas["mensaje"] if error_ofertas else None,
+        ofertas=tarjetas,
+        reclamos={"estado": reclamos["estado"], "items": reclamos.get("reclamos", [])},
+        eventos={"estado": eventos["estado"], "items": eventos.get("eventos", [])},
+        alertas=alertas)
 
 
 # ----------------------------------------------------------------------------- Tools para el agente

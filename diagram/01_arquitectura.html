@@ -55,7 +55,7 @@
       <!-- API -->
       <rect x="120" y="130" width="610" height="70" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.5"/>
       <text x="425" y="155" text-anchor="middle" class="t-titulo">main.py · FastAPI</text>
-      <text x="425" y="174" text-anchor="middle" class="t-sub">GET /health · POST /sesiones · GET y DELETE /sesiones/{id} · POST /chat</text>
+      <text x="425" y="174" text-anchor="middle" class="t-sub">/health · /clientes/{dni}/resumen · /sesiones (por asesor y cliente) · /asesores/{cod}/sesiones · /chat</text>
       <text x="425" y="190" text-anchor="middle" class="t-sub">contratos de entrada y salida en esquemas.py (Pydantic)</text>
       <line x1="205" y1="86" x2="250" y2="128" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#fl)"/>
       <line x1="390" y1="86" x2="400" y2="128" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#fl)"/>
@@ -169,7 +169,7 @@
     <tr><td><code>main.py</code></td><td>Crea la app FastAPI. En el arranque (<i>lifespan</i>) prepara telemetría, clientes, ChromaDB, tools y agente una sola vez.</td><td>—</td></tr>
     <tr><td><code>esquemas.py</code></td><td>Contratos de request/response (Pydantic): valida que <code>mensaje</code> no venga vacío, etc.</td><td>—</td></tr>
     <tr><td><code>servicio.py</code></td><td><code>Copiloto.responder()</code>: un turno completo (carga sesión, corre agente, mide tokens y costo, guarda).</td><td>81 (<code>ejecutar_agente</code>)</td></tr>
-    <tr><td><code>sesiones.py</code></td><td>Guarda cada conversación como JSON fuera del repo; solo acepta ids UUID.</td><td>nuevo</td></tr>
+    <tr><td><code>sesiones.py</code></td><td>Guarda cada conversación como JSON fuera del repo; solo acepta ids UUID. Cada sesión pertenece a un asesor y un cliente (403 si otro asesor la usa).</td><td>nuevo</td></tr>
     <tr><td><code>costos.py</code></td><td>Convierte tokens en USD descontando el prompt caching de Azure.</td><td>nuevo</td></tr>
     <tr><td><code>agente.py</code></td><td>Arma el Agent de MAF: instrucciones + 8 tools + memoria + compactación.</td><td>7, 58</td></tr>
     <tr><td><code>prompt.py</code></td><td>System prompt (rol, objetivo, restricciones, reglas RAG y Tools, formato de 5 secciones).</td><td>6, 29, 58</td></tr>

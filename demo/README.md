@@ -24,11 +24,22 @@ La documentación interactiva queda en http://localhost:8000/docs.
 | Método | Ruta | Qué hace |
 |---|---|---|
 | GET | `/health` | Modelo, colección, n.º de chunks, telemetría y carpeta de sesiones |
-| POST | `/sesiones` | Crea una sesión → `{session_id}` |
-| GET | `/sesiones` | Lista las sesiones guardadas |
-| GET | `/sesiones/{id}` | Historial (asesor/copiloto), métricas acumuladas y estado de la memoria |
-| DELETE | `/sesiones/{id}` | Borra la sesión |
-| POST | `/chat` | `{mensaje, session_id?}` → respuesta, tools usadas, tokens, costo del turno y de la sesión, latencia, Trace ID |
+| GET | `/clientes/{dni}/resumen` | Pantalla de atención **sin LLM** (<300 ms): cliente, hasta 2 ofertas con beneficios y textos obligatorios, reclamos, eventos (30 días) y alertas. 404 si el DNI no existe, 422 si el formato es inválido |
+| POST | `/sesiones` | Con `{cod_asesor, dni}`: la sesión de ese asesor con ese cliente (201 si es nueva, 200 si ya existía). Sin body: sesión libre |
+| GET | `/sesiones?cod_asesor=` | Lista las sesiones guardadas (opcionalmente de un asesor) |
+| GET | `/sesiones/{id}?cod_asesor=` | Historial (asesor/copiloto), métricas acumuladas y estado de la memoria |
+| DELETE | `/sesiones/{id}?cod_asesor=` | Borra la sesión |
+| DELETE | `/asesores/{cod_asesor}/sesiones` | Logout: borra todas las sesiones del asesor → `{borradas}` |
+| POST | `/chat` | `{mensaje, session_id?, cod_asesor?}` → respuesta, tools usadas, tokens, costo del turno y de la sesión, latencia, Trace ID |
+
+### Contrato con el front
+1. **Login:** el asesor se identifica con su código (AS-999).
+2. **Abrir un cliente:** `GET /clientes/{dni}/resumen` pinta la pantalla y `POST /sesiones {cod_asesor, dni}` da el `session_id` del chat.
+3. **Preguntas y speech:** `POST /chat {session_id, cod_asesor, mensaje}`. El speech es solo de la oferta de prioridad 1; el de la 2.ª oferta está fuera de alcance.
+4. **Volver a un cliente:** se repite `POST /sesiones` con el mismo par y devuelve la misma sesión, con su memoria. Otro asesor con el mismo cliente obtiene otra sesión.
+5. **Logout:** `DELETE /asesores/{cod_asesor}/sesiones`.
+
+Si una sesión tiene dueño y el `cod_asesor` falta o no coincide, la API responde **403**. Las sesiones sin dueño (creadas sin body, para curl o Swagger) funcionan como antes.
 
 ## Estructura
 ```
@@ -50,8 +61,9 @@ frontend/        (pendiente)
 ## Decisiones
 - **No se reindexa.** `rag.py` abre `chroma_proyecto/` con `get_collection("bancanalytics_estructura_v1")`. Si el índice no existe, el backend falla al arrancar en vez de reprocesar los documentos.
 - **Memoria local fuera del repo.** Cada sesión se guarda como JSON (`AgentSession.to_dict`) en `~/.bancanalytics_copiloto/sesiones/`, en una carpeta con permisos 700. Incluye el historial y las marcas de la compactación, así que una conversación continúa aunque se reinicie el backend.
+- **Una sesión por asesor y cliente.** Evita mezclar clientes en la memoria y que dos asesores compartan historial. El dueño se guarda en `state["demo_duenio"]` con el DNI como hash, no en claro. **No hay autenticación real:** el `cod_asesor` lo manda el front; en producción debería salir del token del login.
 - **Telemetría opcional.** Si `ENABLE_TELEMETRY` no es `true`, los spans son no-op y `trace_id` vale `null`.
-- **Datos de las tools.** Igual que en el notebook, `tools_data/` se regenera con fechas relativas a hoy la primera vez que se usa cada día.
+- **Datos de las tools.** Igual que en el notebook, `tools_data/` se regenera con fechas relativas a hoy la primera vez que se usa cada día. `reclamos_demo.json` y `eventos_demo.json` son fijos; el 00000001 tiene un reclamo en revisión y un evento para que la alerta se vea en la demo.
 
 ## Variables opcionales (`.env`)
 | Variable | Por defecto |

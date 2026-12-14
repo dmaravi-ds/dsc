@@ -31,5 +31,16 @@
     "prioridad": "Media",
     "accion_sugerida": "Evaluar beneficios de una tarjeta orientada a viajes.",
     "requiere_revision_humana": true
+  },
+  {
+    "codigo_evento": "EVT-2026-004",
+    "dni": "00000001",
+    "tipo_evento": "NOMINA_INGRESADA",
+    "descripcion": "Se registro el abono de nomina del mes.",
+    "fecha": "2026-12-10",
+    "dias_desde_evento": 3,
+    "prioridad": "Media",
+    "accion_sugerida": "Validar oferta vigente de Credito Efectivo.",
+    "requiere_revision_humana": true
   }
 ]

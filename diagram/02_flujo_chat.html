@@ -144,7 +144,7 @@
     <li><b>Memoria.</b> El historial guarda la pregunta, las llamadas y la respuesta; si supera el umbral, la compactación resume lo antiguo.</li>
     <li><b>Uso.</b> Vuelven el texto y los tokens consumidos (entrada, cacheados, salida).</li>
     <li><b>Métricas.</b> Se calculan tools usadas, costo del turno y acumulado de la sesión.</li>
-    <li><b>Persistencia.</b> La sesión se escribe de forma atómica en <code>~/.bancanalytics_copiloto/sesiones/&lt;id&gt;.json</code>.</li>
+    <li><b>Persistencia.</b> La sesión se escribe de forma atómica en <code>~/.bancanalytics_copiloto/sesiones/&lt;id&gt;.json</code>. Cada sesión pertenece a un asesor y un cliente; si otro asesor intenta usarla, la API responde 403 antes de llamar al modelo.</li>
     <li><b>Resultado</b> hacia la API.</li>
     <li><b>Respuesta HTTP</b> al asesor.</li>
   </ol>

@@ -18,5 +18,15 @@
     "estado": "En revision",
     "respuesta": "El caso esta siendo revisado por el area correspondiente.",
     "monto_pagado": 0.0
+  },
+  {
+    "codigo_reclamo": "REC-2026-003",
+    "dni": "00000001",
+    "tipo": "Cobro de comision",
+    "descripcion": "Cobro de comision por envio fisico de estado de cuenta que el cliente no solicito.",
+    "fecha": "2026-12-05",
+    "estado": "En revision",
+    "respuesta": "El caso esta siendo revisado por el area correspondiente.",
+    "monto_pagado": 0.0
   }
 ]

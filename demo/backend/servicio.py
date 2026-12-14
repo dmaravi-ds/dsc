@@ -22,11 +22,12 @@ class Copiloto:
         # Los spans de tools solo tienen sentido si se exportan
         self.middleware = [ToolSpanMiddleware()] if telemetria else None
 
-    async def responder(self, mensaje: str, session_id: str | None = None) -> dict:
+    async def responder(self, mensaje: str, session_id: str | None = None, cod_asesor: str | None = None) -> dict:
         if session_id is None:
             session_id = self.sesiones.crear().session_id
 
         async with self.sesiones.lock(session_id):
+            self.sesiones.verificar_acceso(session_id, cod_asesor)  # SesionAjena si es de otro asesor
             sesion = self.sesiones.cargar(session_id)
             inicio = time.perf_counter()
             with tracer.start_as_current_span("agent.execution") as span:
@@ -78,7 +79,8 @@ class Copiloto:
             "memoria": estado_historial(sesion),
         }
 
-    def detalle(self, session_id: str) -> dict:
+    def detalle(self, session_id: str, cod_asesor: str | None = None) -> dict:
+        self.sesiones.verificar_acceso(session_id, cod_asesor)
         sesion = self.sesiones.cargar(session_id)
         mensajes = []
         for m in mensajes_de(sesion):
