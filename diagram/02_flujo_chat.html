@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · Flujo de una pregunta · Copiloto BancAnalytics</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="sitio">
+  <span class="marca">Copiloto BancAnalytics</span>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="01_arquitectura.html">1 · Arquitectura</a>
+    <a href="02_flujo_chat.html" class="activo">2 · Flujo de una pregunta</a>
+    <a href="03_agente_rag_tools.html">3 · Agente, RAG y Tools</a>
+    <a href="04_memoria_costos.html">4 · Memoria y costos</a>
+  </nav>
+</header>
+<main>
+  <h1>2 · Flujo de una pregunta (<code>POST /chat</code>)</h1>
+  <p class="lead">
+    Ejemplo real de la demo: el asesor escribe <i>"Atiendo al DNI 00000001. Valídalo y dime qué le ofrezco."</i>
+    Este diagrama de secuencia muestra quién llama a quién, en orden, de arriba hacia abajo.
+  </p>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 1100 880" width="1100" role="img" aria-label="Diagrama de secuencia de POST /chat">
+      <defs>
+        <marker id="fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker>
+        <marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5f6b7a"/></marker>
+      </defs>
+
+      <!-- participantes -->
+      <g>
+        <rect x="10" y="15" width="100" height="44" rx="8" fill="#eef1f4" stroke="#5f6b7a"/>
+        <text x="60" y="42" text-anchor="middle" class="t-titulo">Asesor</text>
+        <rect x="140" y="15" width="120" height="44" rx="8" fill="#e8f0fe" stroke="#2563eb"/>
+        <text x="200" y="35" text-anchor="middle" class="t-titulo">API</text>
+        <text x="200" y="51" text-anchor="middle" class="t-sub">main.py</text>
+        <rect x="285" y="15" width="130" height="44" rx="8" fill="#f1eafe" stroke="#7c3aed"/>
+        <text x="350" y="35" text-anchor="middle" class="t-titulo">Copiloto</text>
+        <text x="350" y="51" text-anchor="middle" class="t-sub">servicio.py</text>
+        <rect x="435" y="15" width="130" height="44" rx="8" fill="#f1eafe" stroke="#7c3aed"/>
+        <text x="500" y="35" text-anchor="middle" class="t-titulo">Sesiones</text>
+        <text x="500" y="51" text-anchor="middle" class="t-sub">sesiones.py</text>
+        <rect x="590" y="15" width="140" height="44" rx="8" fill="#f1eafe" stroke="#7c3aed" stroke-width="2"/>
+        <text x="660" y="35" text-anchor="middle" class="t-titulo">Agente MAF</text>
+        <text x="660" y="51" text-anchor="middle" class="t-sub">agente.py</text>
+        <rect x="770" y="15" width="140" height="44" rx="8" fill="#e2f2fb" stroke="#0369a1"/>
+        <text x="840" y="35" text-anchor="middle" class="t-titulo">gpt-5.6-luna</text>
+        <text x="840" y="51" text-anchor="middle" class="t-sub">Azure</text>
+        <rect x="945" y="15" width="130" height="44" rx="8" fill="#e4f6ee" stroke="#0f8a5f"/>
+        <text x="1010" y="35" text-anchor="middle" class="t-titulo">Tools</text>
+        <text x="1010" y="51" text-anchor="middle" class="t-sub">tools/*.py</text>
+      </g>
+      <!-- líneas de vida -->
+      <g stroke="#c4cbd4" stroke-dasharray="4 5">
+        <line x1="60" y1="59" x2="60" y2="865"/><line x1="200" y1="59" x2="200" y2="865"/>
+        <line x1="350" y1="59" x2="350" y2="865"/><line x1="500" y1="59" x2="500" y2="865"/>
+        <line x1="660" y1="59" x2="660" y2="865"/><line x1="840" y1="59" x2="840" y2="865"/>
+        <line x1="1010" y1="59" x2="1010" y2="865"/>
+      </g>
+
+      <!-- bucle de tools -->
+      <rect x="600" y="390" width="480" height="150" rx="8" fill="#e4f6ee" fill-opacity=".45" stroke="#0f8a5f" stroke-dasharray="6 4"/>
+      <text x="610" y="406" class="t-sub" style="font-weight:700;fill:#0f8a5f">bucle: se repite mientras el modelo pida tools</text>
+
+      <!-- 1 -->
+      <line x1="60" y1="100" x2="198" y2="100" stroke="#1f2933" stroke-width="1.6" marker-end="url(#fs)"/>
+      <text x="130" y="93" text-anchor="middle" class="t-flecha">1 · POST /chat</text>
+      <!-- 2 -->
+      <path d="M200,130 h34 v22 h-32" fill="none" stroke="#1f2933" stroke-width="1.4" marker-end="url(#fs)"/>
+      <text x="242" y="140" class="t-flecha">2 · ¿existe session_id? si no → 404</text>
+      <!-- 3 -->
+      <line x1="200" y1="190" x2="348" y2="190" stroke="#1f2933" stroke-width="1.6" marker-end="url(#fs)"/>
+      <text x="275" y="183" text-anchor="middle" class="t-flecha">3 · responder()</text>
+      <!-- 4 -->
+      <line x1="350" y1="235" x2="498" y2="235" stroke="#1f2933" stroke-width="1.6" marker-end="url(#fs)"/>
+      <text x="425" y="228" text-anchor="middle" class="t-flecha">4 · lock + cargar(id)</text>
+      <!-- 5 -->
+      <line x1="500" y1="275" x2="352" y2="275" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#fr)"/>
+      <text x="425" y="268" text-anchor="middle" class="t-flecha">5 · AgentSession + historial</text>
+      <!-- 6 -->
+      <line x1="350" y1="320" x2="658" y2="320" stroke="#1f2933" stroke-width="1.6" marker-end="url(#fs)"/>
+      <text x="505" y="313" text-anchor="middle" class="t-flecha">6 · agent.run(mensaje, session) · span agent.execution</text>
+      <!-- 7 -->
+      <line x1="660" y1="365" x2="838" y2="365" stroke="#1f2933" stroke-width="1.6" marker-end="url(#fs)"/>
+      <text x="750" y="358" text-anchor="middle" class="t-flecha">7 · prompt + tools + historial + pregunta</text>
+      <!-- 8 -->
+      <line x1="840" y1="430" x2="662" y2="430" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#fr)"/>
+      <text x="750" y="423" text-anchor="middle" class="t-flecha">8 · pide: obtener_oferta_nba(dni)</text>
+      <!-- 9 -->
+      <line x1="660" y1="470" x2="1008" y2="470" stroke="#1f2933" stroke-width="1.6" marker-end="url(#fs)"/>
+      <text x="835" y="463" text-anchor="middle" class="t-flecha">9 · ejecuta la tool (lee tools_data/*.json)</text>
+      <!-- 10 -->
+      <line x1="1010" y1="510" x2="662" y2="510" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#fr)"/>
+      <text x="835" y="503" text-anchor="middle" class="t-flecha">10 · JSON {estado: OK, oferta: pre-aprobada…} → vuelve al modelo</text>
+      <!-- 11 -->
+      <line x1="840" y1="575" x2="662" y2="575" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#fr)"/>
+      <text x="750" y="568" text-anchor="middle" class="t-flecha">11 · respuesta final (5 secciones)</text>
+      <!-- 12 -->
+      <path d="M660,600 h34 v22 h-32" fill="none" stroke="#1f2933" stroke-width="1.4" marker-end="url(#fs)"/>
+      <text x="702" y="614" class="t-flecha">12 · guarda en historial · compacta si hace falta</text>
+      <!-- 13 -->
+      <line x1="660" y1="660" x2="352" y2="660" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#fr)"/>
+      <text x="505" y="653" text-anchor="middle" class="t-flecha">13 · texto + usage_details (tokens)</text>
+      <!-- 14 -->
+      <path d="M350,690 h34 v22 h-32" fill="none" stroke="#1f2933" stroke-width="1.4" marker-end="url(#fs)"/>
+      <text x="392" y="704" class="t-flecha">14 · tools usadas, tokens, costo (con caché), métricas acumuladas</text>
+      <!-- 15 -->
+      <line x1="350" y1="755" x2="498" y2="755" stroke="#1f2933" stroke-width="1.6" marker-end="url(#fs)"/>
+      <text x="425" y="748" text-anchor="middle" class="t-flecha">15 · guardar() → JSON</text>
+      <!-- 16 -->
+      <line x1="350" y1="800" x2="202" y2="800" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#fr)"/>
+      <text x="275" y="793" text-anchor="middle" class="t-flecha">16 · resultado</text>
+      <!-- 17 -->
+      <line x1="200" y1="845" x2="62" y2="845" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#fr)"/>
+      <text x="130" y="838" text-anchor="middle" class="t-flecha">17 · 200 OK</text>
+    </svg>
+    <div class="leyenda">
+      <span>línea continua = llamada</span>
+      <span>línea punteada = respuesta</span>
+      <span>flecha que vuelve a sí misma = trabajo interno</span>
+      <span>en este ejemplo el bucle corre 2 veces: validar_formato_dni y luego obtener_oferta_nba</span>
+    </div>
+    <figcaption>Secuencia de un turno. El candado (lock) evita que dos mensajes de la misma sesión se mezclen.</figcaption>
+  </figure>
+
+  <h2>Los pasos explicados</h2>
+  <ol class="pasos">
+    <li><b>Entrada.</b> Llega <code>{"mensaje": "...", "session_id": "..."}</code>. Si no hay <code>session_id</code>, se crea una sesión nueva.</li>
+    <li><b>Validación.</b> Si el <code>session_id</code> no existe (o no es un UUID), responde <code>404</code>. Así nadie puede leer conversaciones ajenas ni rutas fuera de la carpeta.</li>
+    <li><b>Orquestación.</b> <code>main.py</code> no tiene lógica: delega en <code>Copiloto.responder()</code>.</li>
+    <li><b>Candado y carga.</b> Se toma un lock por sesión y se lee su JSON del disco.</li>
+    <li><b>Sesión reconstruida.</b> <code>AgentSession.from_dict</code> devuelve el historial tal como quedó en el turno anterior.</li>
+    <li><b>Ejecución.</b> El agente corre con esa sesión. Si la telemetría está activa, todo queda dentro del span <code>agent.execution</code>.</li>
+    <li><b>Llamada al modelo.</b> Se envía: system prompt + definición de las 8 tools + historial (sin mensajes excluidos por compactación) + la pregunta.</li>
+    <li><b>El modelo pide una tool.</b> No inventa la oferta: devuelve un <i>function_call</i> con el nombre y los argumentos.</li>
+    <li><b>MAF ejecuta la tool</b> en Python (aquí, leer el JSON de ofertas ficticias).</li>
+    <li><b>El resultado vuelve al modelo</b> como JSON con un campo <code>estado</code> (<code>OK</code>, <code>OFERTA_VENCIDA</code>, <code>DNI_FORMATO_INVALIDO</code>…). Los pasos 8 a 10 se repiten si necesita otra tool.</li>
+    <li><b>Respuesta final</b> con el formato de 5 secciones y la etiqueta <code>ALCANCE:</code> en la primera línea.</li>
+    <li><b>Memoria.</b> El historial guarda la pregunta, las llamadas y la respuesta; si supera el umbral, la compactación resume lo antiguo.</li>
+    <li><b>Uso.</b> Vuelven el texto y los tokens consumidos (entrada, cacheados, salida).</li>
+    <li><b>Métricas.</b> Se calculan tools usadas, costo del turno y acumulado de la sesión.</li>
+    <li><b>Persistencia.</b> La sesión se escribe de forma atómica en <code>~/.bancanalytics_copiloto/sesiones/&lt;id&gt;.json</code>.</li>
+    <li><b>Resultado</b> hacia la API.</li>
+    <li><b>Respuesta HTTP</b> al asesor.</li>
+  </ol>
+
+  <h2>Ejemplo de request y response</h2>
+  <div class="grid">
+    <div class="tarjeta">
+      <h3>Request</h3>
+<pre><code>POST /chat
+{
+  "mensaje": "Atiendo al DNI 00000001. Valídalo y dime qué le ofrezco.",
+  "session_id": "cbf67f6e-3f53-480b-ac36-20ace82d4789"
+}</code></pre>
+    </div>
+    <div class="tarjeta">
+      <h3>Response (resumida, valores de una corrida real del 3.er turno)</h3>
+<pre><code>{
+  "session_id": "cbf67f6e-…",
+  "respuesta": "ALCANCE: EN_ALCANCE\n1) Resumen…",
+  "tools": ["validar_formato_dni", "obtener_oferta_nba"],
+  "tokens": {"entrada": 12607, "cacheados": 11998,
+             "cache_escritura": 600, "salida": 381,
+             "razonamiento": 69, "total": 12988},
+  "costo_usd": 0.000849,
+  "costo_sesion_usd": …,
+  "duracion_ms": …,
+  "trace_id": null,          // telemetría apagada
+  "memoria": {"almacenados": 12, "enviados_al_modelo": 12,
+              "excluidos": 0, "resumenes": 0}
+}</code></pre>
+    </div>
+  </div>
+
+  <h2>Qué puede salir mal</h2>
+  <table>
+    <tr><th>Situación</th><th>Respuesta</th></tr>
+    <tr><td><code>session_id</code> inventado o borrado</td><td><code>404 Sesión no encontrada</code>: omitir el campo para crear una sesión nueva.</td></tr>
+    <tr><td><code>mensaje</code> vacío o de más de 4,000 caracteres</td><td><code>422</code> (validación de Pydantic).</td></tr>
+    <tr><td>DNI con formato inválido</td><td><code>200</code>: el copiloto pide corregirlo; la tool devuelve <code>DNI_FORMATO_INVALIDO</code> y no se consultan ofertas.</td></tr>
+    <tr><td>Credencial de Azure vencida</td><td><code>500</code>: ejecutar <code>az login</code> y reintentar.</td></tr>
+  </table>
+</main>
+<footer><a href="01_arquitectura.html">← 1 · Arquitectura</a> · Siguiente: <a href="03_agente_rag_tools.html">3 · Agente, RAG y Tools →</a></footer>
+</body>
+</html>

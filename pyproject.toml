@@ -1,0 +1,46 @@
+[project]
+name = "copiloto-bancanalytics"
+version = "0.1.0"
+description = "Copiloto con IA para asesores de BancAnalytics (Microsoft Agent Framework + RAG + Tools)"
+readme = "README.md"
+requires-python = ">=3.12"
+
+# Lo mínimo para levantar el backend de la demo (demo/backend)
+dependencies = [
+    "agent-framework-core==1.26.0",
+    "agent-framework-openai==1.18.2",
+    "azure-identity>=1.27.0",
+    "chromadb==1.5.9",
+    "python-dotenv==1.2.4",
+    "pydantic>=2.14",
+    "opentelemetry-api>=1.45",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[dependency-groups]
+# Monitoreo del Lab 6 (ENABLE_TELEMETRY=true): OpenTelemetry -> Application Insights
+telemetria = [
+    "microsoft-opentelemetry",
+    "azure-mgmt-applicationinsights",
+]
+# Lo que usan los notebooks de los laboratorios (notebook_incremental y tmp/)
+notebooks = [
+    "agent-framework-azure-ai==1.0.0rc6",
+    "azure-ai-agents==1.2.0b5",            # beta que exige agent-framework-azure-ai rc6
+    "agent-framework-foundry==1.15.0",
+    "agent-framework-orchestrations==1.4.0",
+    "azure-search-documents==12.1.0b2",
+    "azure-ai-documentintelligence==1.0.2",
+    "azure-ai-contentsafety==1.0.0",
+    "reportlab==4.2.5",
+    "pypdf",
+    "pandas",
+    "ipykernel",
+    "nbconvert",                           # exportar notebooks (ya estaba en el .venv)
+]
+
+[tool.uv]
+package = false                       # es una app, no una librería para publicar
+default-groups = ["telemetria", "notebooks"]
+prerelease = "if-necessary-or-explicit"  # algunos paquetes de Azure/MAF solo existen en beta/rc

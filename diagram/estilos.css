@@ -1,0 +1,116 @@
+/* Estilos compartidos de los diagramas del Copiloto BancAnalytics */
+:root {
+  --fondo: #f7f8fa;
+  --papel: #ffffff;
+  --texto: #1f2933;
+  --suave: #5f6b7a;
+  --borde: #d9dee5;
+  --api: #2563eb;       /* FastAPI */
+  --api-bg: #e8f0fe;
+  --nucleo: #7c3aed;    /* agente / servicio */
+  --nucleo-bg: #f1eafe;
+  --tools: #0f8a5f;     /* tools */
+  --tools-bg: #e4f6ee;
+  --datos: #b45309;     /* recursos locales */
+  --datos-bg: #fdf1e3;
+  --azure: #0369a1;     /* Azure */
+  --azure-bg: #e2f2fb;
+  --gris-bg: #eef1f4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.55;
+}
+
+header.sitio {
+  background: var(--papel);
+  border-bottom: 1px solid var(--borde);
+  padding: 14px 28px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header.sitio .marca { font-weight: 700; }
+header.sitio nav a {
+  color: var(--suave);
+  text-decoration: none;
+  margin-right: 14px;
+  font-size: 14px;
+}
+header.sitio nav a.activo, header.sitio nav a:hover { color: var(--api); }
+
+main { max-width: 1120px; margin: 0 auto; padding: 28px; }
+
+h1 { font-size: 28px; margin: 0 0 6px; }
+h2 { font-size: 20px; margin: 36px 0 10px; }
+h3 { font-size: 16px; margin: 22px 0 6px; }
+p.lead { color: var(--suave); font-size: 16px; margin-top: 0; max-width: 820px; }
+
+.tarjeta {
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 16px 0;
+}
+
+figure.diagrama {
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 18px 0;
+  overflow-x: auto;
+}
+figure.diagrama svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+figure.diagrama figcaption { color: var(--suave); font-size: 13px; margin-top: 8px; text-align: center; }
+
+/* Texto dentro de los SVG */
+svg text { font-family: inherit; fill: var(--texto); }
+svg .t-titulo { font-weight: 700; font-size: 14px; }
+svg .t-sub { font-size: 11.5px; fill: var(--suave); }
+svg .t-capa { font-size: 11px; font-weight: 700; letter-spacing: .06em; fill: var(--suave); }
+svg .t-num { font-size: 11px; font-weight: 700; fill: #fff; }
+svg .t-flecha { font-size: 11.5px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--papel); }
+th, td { border: 1px solid var(--borde); padding: 7px 10px; text-align: left; vertical-align: top; }
+th { background: var(--gris-bg); }
+code { background: var(--gris-bg); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+
+.chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.chip.api { background: var(--api-bg); color: var(--api); }
+.chip.nucleo { background: var(--nucleo-bg); color: var(--nucleo); }
+.chip.tools { background: var(--tools-bg); color: var(--tools); }
+.chip.datos { background: var(--datos-bg); color: var(--datos); }
+.chip.azure { background: var(--azure-bg); color: var(--azure); }
+.chip.gris { background: var(--gris-bg); color: var(--suave); }
+
+.leyenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--suave); margin: 8px 0 0; }
+
+ol.pasos { padding-left: 0; list-style: none; counter-reset: paso; }
+ol.pasos li { counter-increment: paso; position: relative; padding: 6px 0 6px 40px; border-bottom: 1px dashed var(--borde); }
+ol.pasos li::before {
+  content: counter(paso);
+  position: absolute; left: 0; top: 6px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--nucleo); color: #fff; font-weight: 700; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.grid a.tarjeta { text-decoration: none; color: inherit; display: block; transition: border-color .15s; }
+.grid a.tarjeta:hover { border-color: var(--api); }
+.grid a.tarjeta h3 { margin-top: 0; }
+
+.nota { border-left: 4px solid var(--datos); background: var(--datos-bg); padding: 10px 14px; border-radius: 6px; font-size: 14px; }
+.ok { border-left: 4px solid var(--tools); background: var(--tools-bg); padding: 10px 14px; border-radius: 6px; font-size: 14px; }
+
+footer { color: var(--suave); font-size: 12px; text-align: center; padding: 28px; }

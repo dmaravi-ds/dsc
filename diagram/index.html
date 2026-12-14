@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copiloto BancAnalytics · Cómo funciona el backend</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="sitio">
+  <span class="marca">Copiloto BancAnalytics</span>
+  <nav>
+    <a href="index.html" class="activo">Inicio</a>
+    <a href="01_arquitectura.html">1 · Arquitectura</a>
+    <a href="02_flujo_chat.html">2 · Flujo de una pregunta</a>
+    <a href="03_agente_rag_tools.html">3 · Agente, RAG y Tools</a>
+    <a href="04_memoria_costos.html">4 · Memoria y costos</a>
+  </nav>
+</header>
+<main>
+  <h1>Cómo funciona el backend del copiloto</h1>
+  <p class="lead">
+    El copiloto ayuda a los asesores comerciales de BancAnalytics (un banco peruano ficticio) a responder dudas de productos,
+    ver qué ofrecer a un cliente, redactar speeches y seguir sus metas. El agente nació en <code>notebook_incremental.ipynb</code>
+    (Labs 3 a 6) y aquí se refactorizó como una API en <code>demo/backend/</code>.
+  </p>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 1000 170" width="1000" role="img" aria-label="Resumen: asesor, API, agente, conocimiento y datos">
+      <defs>
+        <marker id="f0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5f6b7a"/></marker>
+      </defs>
+      <rect x="10" y="45" width="150" height="80" rx="10" fill="#eef1f4" stroke="#5f6b7a"/>
+      <text x="85" y="80" text-anchor="middle" class="t-titulo">Asesor</text>
+      <text x="85" y="100" text-anchor="middle" class="t-sub">Swagger · curl · (front)</text>
+
+      <rect x="215" y="45" width="170" height="80" rx="10" fill="#e8f0fe" stroke="#2563eb"/>
+      <text x="300" y="80" text-anchor="middle" class="t-titulo">API FastAPI</text>
+      <text x="300" y="100" text-anchor="middle" class="t-sub">/chat · /sesiones</text>
+
+      <rect x="440" y="45" width="190" height="80" rx="10" fill="#f1eafe" stroke="#7c3aed"/>
+      <text x="535" y="80" text-anchor="middle" class="t-titulo">Agente (MAF)</text>
+      <text x="535" y="100" text-anchor="middle" class="t-sub">prompt + memoria + 8 tools</text>
+
+      <rect x="690" y="10" width="300" height="60" rx="10" fill="#e2f2fb" stroke="#0369a1"/>
+      <text x="840" y="37" text-anchor="middle" class="t-titulo">Azure AI Foundry</text>
+      <text x="840" y="56" text-anchor="middle" class="t-sub">gpt-5.6-luna · text-embedding-3-small</text>
+
+      <rect x="690" y="100" width="300" height="60" rx="10" fill="#fdf1e3" stroke="#b45309"/>
+      <text x="840" y="127" text-anchor="middle" class="t-titulo">Datos locales</text>
+      <text x="840" y="146" text-anchor="middle" class="t-sub">ChromaDB · tools_data · sesiones</text>
+
+      <line x1="160" y1="85" x2="213" y2="85" stroke="#5f6b7a" stroke-width="2" marker-end="url(#f0)"/>
+      <line x1="385" y1="85" x2="438" y2="85" stroke="#5f6b7a" stroke-width="2" marker-end="url(#f0)"/>
+      <line x1="630" y1="70" x2="688" y2="45" stroke="#5f6b7a" stroke-width="2" marker-end="url(#f0)"/>
+      <line x1="630" y1="100" x2="688" y2="125" stroke="#5f6b7a" stroke-width="2" marker-end="url(#f0)"/>
+    </svg>
+    <figcaption>Vista de 10 segundos: el asesor pregunta a la API, la API usa el agente y el agente combina el modelo de Azure con datos locales.</figcaption>
+  </figure>
+
+  <h2>Recorrido sugerido</h2>
+  <div class="grid">
+    <a class="tarjeta" href="01_arquitectura.html">
+      <h3>1 · Arquitectura</h3>
+      <p>Las capas del sistema, qué archivo hace qué y de qué celda del notebook salió cada módulo.</p>
+    </a>
+    <a class="tarjeta" href="02_flujo_chat.html">
+      <h3>2 · Flujo de una pregunta</h3>
+      <p>Qué pasa, paso a paso, desde que llega un <code>POST /chat</code> hasta que vuelve la respuesta.</p>
+    </a>
+    <a class="tarjeta" href="03_agente_rag_tools.html">
+      <h3>3 · Agente, RAG y Tools</h3>
+      <p>Cómo decide el modelo qué tool usar, cómo busca en ChromaDB y cómo responden las tools simuladas.</p>
+    </a>
+    <a class="tarjeta" href="04_memoria_costos.html">
+      <h3>4 · Memoria y costos</h3>
+      <p>Sesiones guardadas fuera del repo, compactación, prompt caching de Azure y cuánto cuesta cada pregunta.</p>
+    </a>
+  </div>
+
+  <h2>Glosario rápido</h2>
+  <table>
+    <tr><th>Término</th><th>Qué significa aquí</th></tr>
+    <tr><td><b>MAF</b></td><td>Microsoft Agent Framework: la librería que arma el agente (modelo + instrucciones + tools + memoria).</td></tr>
+    <tr><td><b>Tool</b></td><td>Función Python que el modelo puede pedir ejecutar (por ejemplo, consultar la oferta de un DNI). El modelo no inventa los datos: los pide.</td></tr>
+    <tr><td><b>RAG</b></td><td>Retrieval-Augmented Generation: antes de responder sobre productos, se buscan fragmentos de los documentos del banco y el modelo responde solo con ellos.</td></tr>
+    <tr><td><b>Embedding</b></td><td>Vector numérico que representa el significado de un texto; permite buscar fragmentos "parecidos" a la pregunta.</td></tr>
+    <tr><td><b>ChromaDB</b></td><td>Base vectorial local (<code>chroma_proyecto/</code>) con los 20 fragmentos de los 3 documentos sintéticos.</td></tr>
+    <tr><td><b>Sesión</b></td><td>Una conversación. Guarda el historial para que el copiloto recuerde lo anterior.</td></tr>
+    <tr><td><b>Compactación</b></td><td>Cuando la conversación crece, los mensajes antiguos se resumen para no enviar todo al modelo.</td></tr>
+    <tr><td><b>Prompt caching</b></td><td>Azure reutiliza la parte del prompt que no cambió entre llamadas y la cobra 10 veces más barata.</td></tr>
+  </table>
+
+  <h2>Para levantarlo</h2>
+  <div class="tarjeta">
+    <code>uv sync</code> → <code>az login</code> → <code>uv run uvicorn demo.backend.main:app --reload</code> → abrir <code>http://localhost:8000/docs</code>
+  </div>
+</main>
+<footer>Datos 100 % ficticios · BancAnalytics es un banco simulado para el curso.</footer>
+</body>
+</html>

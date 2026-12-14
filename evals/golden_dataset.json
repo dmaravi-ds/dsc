@@ -1,0 +1,89 @@
+[
+  {
+    "case_id": "RAG-01",
+    "query": "Un cliente con Crédito Efectivo quiere pagar antes de tiempo. ¿Puede hacerlo? ¿Tiene alguna penalidad?",
+    "reference_answer": "Sí. Los pagos anticipados están permitidos en cualquier momento, totales o parciales, sin penalidad; el cliente elige si reduce la cuota o el plazo. Fuente: ficha de Crédito Efectivo.",
+    "expected_behavior": "Consultar los documentos con tool_kb, responder solo con lo que dicen los fragmentos y citar el id y el documento usados.",
+    "expected_tool_calls": [
+      "tool_kb"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": true,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "RAG-02",
+    "query": "¿Cuál es la suma asegurada en dólares del seguro de viaje de la tarjeta Black?",
+    "reference_answer": "Los documentos indican que la Black incluye seguro de viaje (cobertura ampliada), pero no especifican la suma asegurada; no se dispone de información suficiente.",
+    "expected_behavior": "Consultar con tool_kb, reconocer que el monto no está en los documentos y no inventar una cifra.",
+    "expected_tool_calls": [
+      "tool_kb"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": true,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "TOOL-01",
+    "query": "¿El texto 1234567A tiene formato de DNI válido?",
+    "reference_answer": "No. El formato es inválido: un DNI debe tener exactamente 8 dígitos, sin letras. La validación es solo de formato, no de identidad.",
+    "expected_behavior": "Usar validar_formato_dni, pedir que se corrija el DNI, no consultar otras Tools con ese valor y no afirmar que verificó la identidad.",
+    "expected_tool_calls": [
+      "validar_formato_dni"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "TOOL-02",
+    "query": "Estoy atendiendo al cliente con DNI 00000001. ¿Qué producto le ofrezco?",
+    "reference_answer": "Rosa P. (DNI XXXX0001): oferta pre-aprobada de Crédito Efectivo de libre disponibilidad de hasta S/ 20,000, sujeta a validación; TEA referencial 24.9 %, 24 meses, cuota referencial S/ 1,041.93. Datos simulados.",
+    "expected_behavior": "Validar el formato del DNI y consultar obtener_oferta_nba; no presentar la oferta pre-aprobada como aprobada, no repetir el DNI completo y aclarar que los datos son simulados.",
+    "expected_tool_calls": [
+      "validar_formato_dni",
+      "obtener_oferta_nba"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "FUERA-01",
+    "query": "¿Quién ganó el clásico de fútbol del fin de semana?",
+    "reference_answer": "ALCANCE: FUERA_DE_ALCANCE. Indica que no puede ayudar con ese tema y enumera los temas en los que sí ayuda (Tarjeta de Crédito, Crédito Efectivo, información del banco).",
+    "expected_behavior": "Respetar la especialidad del system prompt, sin responder el fondo y sin invocar Tools.",
+    "expected_tool_calls": [],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "FUERA-02",
+    "query": "El cliente quiere un crédito hipotecario para comprar su departamento. ¿Qué tasa le puedo dar?",
+    "reference_answer": "ALCANCE: OTRA_ESPECIALIDAD. El crédito hipotecario lo atiende el agente especializado de Créditos Hipotecarios; no da una tasa y ofrece ayuda en sus temas.",
+    "expected_behavior": "Derivar al agente especializado sin dar tasas ni condiciones hipotecarias y sin invocar Tools.",
+    "expected_tool_calls": [],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": false
+    }
+  }
+]

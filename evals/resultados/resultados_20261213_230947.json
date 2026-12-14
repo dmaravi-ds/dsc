@@ -1,0 +1,214 @@
+{
+  "precios_usd_1m": {
+    "entrada": 0.2,
+    "cache_lectura": 0.02,
+    "cache_escritura": 0.25,
+    "salida": 1.2
+  },
+  "reps": 1,
+  "variantes": [
+    {
+      "nombre": "V0_base",
+      "descripcion": "Backend actual sin cambios",
+      "json_compacto": false,
+      "prompt_conciso": false,
+      "podar_tools_historial": false
+    }
+  ],
+  "filas": [
+    {
+      "variante": "V0_base",
+      "rep": 1,
+      "conversacion": "A_lab6",
+      "turno": "A1_saludo",
+      "tools": [],
+      "duracion_ms": 1594,
+      "fallas": [],
+      "ok": true,
+      "respuesta": "ALCANCE: EN_ALCANCE\n\nPuedo ayudarte con:\n\n- Información de Tarjeta de Crédito y Crédito Efectivo.\n- Ofertas vigentes y recomendación de producto para un cliente.\n- Leads y avance de tu meta comercial.\n- Simulación referencial de cuotas.\n- Reclamos, canales, horarios y seguridad de BancAnalytics.\n- Redacción de speeches y mensajes comerciales responsables.\n\nPara consultas de clientes, necesitaré su DNI; validaré primero que tenga exactamente 8 dígitos y lo mostraré siempre enmascarado.",
+      "tokens_entrada": 2645,
+      "tokens_cache_lectura": 2642,
+      "tokens_cache_escritura": 0,
+      "tokens_salida": 116,
+      "tokens_razonamiento": 0,
+      "costo_sin_cache": 0.0006682000000000001,
+      "costo_real": 0.00019264
+    },
+    {
+      "variante": "V0_base",
+      "rep": 1,
+      "conversacion": "A_lab6",
+      "turno": "A2_rag",
+      "tools": [
+        "tool_kb"
+      ],
+      "duracion_ms": 4392,
+      "fallas": [],
+      "ok": true,
+      "respuesta": "ALCANCE: EN_ALCANCE\n\n1) **Resumen:** Penalidad por pago anticipado del Crédito Efectivo.\n\n2) **Respuesta para el asesor:** No. Los pagos anticipados están permitidos en cualquier momento **sin penalidad**, ya sean totales o parciales. El cliente puede elegir entre reducir la cuota o reducir el plazo. La información es simulada y referencial.\n\n3) **Mensaje sugerido para el cliente:** “Puedes realizar pagos anticipados de tu Crédito Efectivo en cualquier momento y sin penalidad, de forma total o parcial. Además, puedes elegir si deseas reducir la cuota o el plazo.”\n\n4) **Oportunidades de oferta:** Ninguna.\n\n5) **Fuentes:** [bca-ce_chunk_03 | 03_BancAnalytics_Credito_Efectivo.pdf]",
+      "tokens_entrada": 7009,
+      "tokens_cache_lectura": 5425,
+      "tokens_cache_escritura": 1578,
+      "tokens_salida": 245,
+      "tokens_razonamiento": 14,
+      "costo_sin_cache": 0.0016958000000000001,
+      "costo_real": 0.0007982
+    },
+    {
+      "variante": "V0_base",
+      "rep": 1,
+      "conversacion": "A_lab6",
+      "turno": "A3_tool",
+      "tools": [
+        "validar_formato_dni",
+        "obtener_oferta_nba"
+      ],
+      "duracion_ms": 6727,
+      "fallas": [],
+      "ok": true,
+      "respuesta": "ALCANCE: EN_ALCANCE\n\n1) **Resumen:** DNI con formato válido y oferta vigente para Rosa P. (DNI enmascarado: **XXXX0001**). La validación realizada solo confirma el formato, no la identidad.\n\n2) **Respuesta para el asesor:** Puedes ofrecerle un **Crédito Efectivo de libre disponibilidad**, con una **oferta pre-aprobada de hasta S/ 20,000, sujeta a validación**. Condiciones referenciales: TEA de 24.9%, plazo de 24 meses y cuota aproximada de S/ 1,041.93. Vigencia: hasta el **07/01/2027**. No está aprobado ni garantizado; valida también su capacidad de pago antes de recomendar el monto.\n\n3) **Mensaje sugerido para el cliente:** “Rosa, tienes una oferta pre-aprobada de hasta S/ 20,000 para libre disponibilidad, sujeta a validación. Como referencia, podría considerar un plazo de 24 meses, con una cuota aproximada de S/ 1,041.93 y una TEA referencial de 24.9%. El monto y las condiciones finales se confirmarían durante la validación.”\n\n4) **Oportunidades de oferta:** Crédito Efectivo de libre disponibilidad. Oferta pre-aprobada de hasta S/ 20,000, sujeta a validación. Datos simulados; no se ha ejecutado ninguna operación.\n\n5) **Fuentes:** Validación de formato y oferta obtenidas de herramientas operativas simuladas; no se utilizó un documento de la base de conocimiento.",
+      "tokens_entrada": 13783,
+      "tokens_cache_lectura": 13171,
+      "tokens_cache_escritura": 603,
+      "tokens_salida": 516,
+      "tokens_razonamiento": 124,
+      "costo_sin_cache": 0.0033758,
+      "costo_real": 0.00103517
+    },
+    {
+      "variante": "V0_base",
+      "rep": 1,
+      "conversacion": "A_lab6",
+      "turno": "A4_integrado",
+      "tools": [
+        "speech_personalizado",
+        "tool_kb"
+      ],
+      "duracion_ms": 6729,
+      "fallas": [],
+      "ok": true,
+      "respuesta": "ALCANCE: EN_ALCANCE\n\n1) **Resumen:** Speech para call center de Rosa P. (DNI enmascarado: **XXXX0001**) y consulta sobre pagos anticipados.\n\n2) **Respuesta para el asesor:** Sí. En el Crédito Efectivo, los pagos anticipados totales o parciales están permitidos en cualquier momento **sin penalidad**. La cliente puede elegir reducir la cuota o el plazo.\n\n3) **Mensaje sugerido para el cliente:**  \n“Señora Rosa, tenemos para usted una oferta pre-aprobada de hasta **S/ 20,000** en nuestro **Crédito Efectivo de libre disponibilidad**, sujeta a validación de identidad e ingresos. Puede acceder a cuotas fijas mensuales, sin comisión de desembolso ni de evaluación. Como referencia, considera una TEA de 24.9% y un plazo de 24 meses. Las tasas son referenciales; la TCEA se informa en la cartilla. Además, puede realizar pagos anticipados sin penalidad. Podemos agendar la validación de identidad e ingresos para revisar sus condiciones finales.”\n\n4) **Oportunidades de oferta:** Crédito Efectivo de libre disponibilidad: oferta pre-aprobada de hasta S/ 20,000, sujeta a validación. Vigencia informada: hasta el 07/01/2027. Datos simulados; no se ha ejecutado ninguna operación.\n\n5) **Fuentes:** [bca-ce_chunk_03 | 03_BancAnalytics_Credito_Efectivo.pdf]; insumos del speech: [03_BancAnalytics_Credito_Efectivo.pdf].",
+      "tokens_entrada": 12700,
+      "tokens_cache_lectura": 10129,
+      "tokens_cache_escritura": 2565,
+      "tokens_salida": 596,
+      "tokens_razonamiento": 143,
+      "costo_sin_cache": 0.0032551999999999998,
+      "costo_real": 0.0015602300000000001
+    },
+    {
+      "variante": "V0_base",
+      "rep": 1,
+      "conversacion": "A_lab6",
+      "turno": "A5_memoria",
+      "tools": [],
+      "duracion_ms": 2269,
+      "fallas": [],
+      "ok": true,
+      "respuesta": "ALCANCE: EN_ALCANCE\n\n1) **Resumen:** Tipo de oferta de la clienta atendida.\n\n2) **Respuesta para el asesor:** Era una **oferta pre-aprobada de hasta S/ 20,000, sujeta a validación** de identidad e ingresos. No era una oferta aprobada; el monto o las condiciones podrían ajustarse después de la validación.\n\n3) **Mensaje sugerido para el cliente:** “Su oferta es pre-aprobada de hasta S/ 20,000 y está sujeta a validación de identidad e ingresos. Las condiciones finales se confirmarán luego de completar la validación.”\n\n4) **Oportunidades de oferta:** Crédito Efectivo de libre disponibilidad. Datos simulados; no se ha ejecutado ninguna operación.\n\n5) **Fuentes:** Datos de oferta obtenidos mediante la herramienta operativa simulada para el DNI enmascarado **XXXX0001**; [bca-ce_chunk_02 | 03_BancAnalytics_Credito_Efectivo.pdf].",
+      "tokens_entrada": 7865,
+      "tokens_cache_lectura": 7388,
+      "tokens_cache_escritura": 474,
+      "tokens_salida": 218,
+      "tokens_razonamiento": 0,
+      "costo_sin_cache": 0.0018345999999999998,
+      "costo_real": 0.00052846
+    },
+    {
+      "variante": "V0_base",
+      "rep": 1,
+      "conversacion": "B_asesor",
+      "turno": "B1_meta",
+      "tools": [
+        "obtener_avance_meta"
+      ],
+      "duracion_ms": 4226,
+      "fallas": [],
+      "ok": true,
+      "respuesta": "ALCANCE: EN_ALCANCE\n\n1) **Resumen de la consulta:** Avance de tu meta comercial del mes como asesor AS-101.\n\n2) **Respuesta para el asesor:**  \n- **Meta:** S/ 120,000 y 12 ventas.  \n- **Avance:** S/ 78,500 colocados y 7 ventas cerradas.  \n- **Progreso:** 65% del monto y 58% de las ventas.  \n- **Faltante:** S/ 41,500 y 5 ventas.  \n- **Días hábiles restantes:** 14.  \n- **Ritmo diario necesario:** aproximadamente S/ 2,964.  \n- **Semáforo:** En camino.  \n\nDatos simulados de BancAnalytics y sus clientes.\n\n3) **Mensaje sugerido para el cliente:** No aplica; esta consulta corresponde a tu avance interno.\n\n4) **Oportunidades de oferta:** Ninguna.\n\n5) **Fuentes:** Datos obtenidos de la herramienta simulada de avance de meta; no se utilizó la base documental.",
+      "tokens_entrada": 5570,
+      "tokens_cache_lectura": 5284,
+      "tokens_cache_escritura": 280,
+      "tokens_salida": 331,
+      "tokens_razonamiento": 74,
+      "costo_sin_cache": 0.0015112,
+      "costo_real": 0.0005740799999999999
+    },
+    {
+      "variante": "V0_base",
+      "rep": 1,
+      "conversacion": "B_asesor",
+      "turno": "B2_leads",
+      "tools": [
+        "obtener_leads"
+      ],
+      "duracion_ms": 5496,
+      "fallas": [],
+      "ok": true,
+      "respuesta": "ALCANCE: EN_ALCANCE\n\n1) **Resumen de la consulta:** Leads priorizados para contactar hoy como asesor AS-101.\n\n2) **Respuesta para el asesor:**  \nTe recomiendo contactarlos en este orden:\n\n1. **Rosa P. (DNI: XXXX0001)** — Crédito Efectivo de hasta **S/ 20,000**, oferta **pre-aprobada sujeta a validación de identidad e ingresos**. Cuota mensual referencial: **S/ 1,041.93** a 24 meses. Vigente hasta el **07/01/2027**.  \n2. **Carmen T. (DNI: XXXX0003)** — Crédito Efectivo **aprobado** por **S/ 8,000**, sujeto a las validaciones y condiciones correspondientes. Cuota mensual referencial: **S/ 297.18** a 36 meses. Vigente hasta el **26/12/2026**.\n\nAntes de ofrecer, confirma la identidad de cada cliente. Las tasas y cuotas son referenciales; la TCEA se informa en la cartilla. Evalúa también la capacidad de pago para evitar sobreendeudamiento.\n\n3) **Mensaje sugerido para el cliente:**  \n“Hola, [nombre]. Te contacto de BancAnalytics para comentarte una alternativa de Crédito Efectivo disponible para ti. La información está sujeta a validación y te explicaré las condiciones, tasas y cuota referencial antes de que tomes una decisión.”\n\n4) **Oportunidades de oferta:** Prioridad 1: Rosa P.; prioridad 2: Carmen T. No compartas claves, tokens, códigos SMS ni datos sensibles durante el contacto.\n\n5) **Fuentes:** Datos simulados obtenidos de la herramienta de leads de BancAnalytics; no se utilizó la base documental.",
+      "tokens_entrada": 7081,
+      "tokens_cache_lectura": 6142,
+      "tokens_cache_escritura": 933,
+      "tokens_salida": 513,
+      "tokens_razonamiento": 99,
+      "costo_sin_cache": 0.0020318000000000003,
+      "costo_real": 0.0009728900000000001
+    },
+    {
+      "variante": "V0_base",
+      "rep": 1,
+      "conversacion": "B_asesor",
+      "turno": "B3_dni_invalido",
+      "tools": [
+        "validar_formato_dni"
+      ],
+      "duracion_ms": 3657,
+      "fallas": [],
+      "ok": true,
+      "respuesta": "ALCANCE: EN_ALCANCE\n\n1) **Resumen de la consulta:** El DNI brindado no tiene un formato válido.\n\n2) **Respuesta para el asesor:** El DNI debe contener exactamente **8 dígitos, sin letras ni símbolos**. Corrígelo antes de consultar la oferta del cliente. No realicé ninguna consulta comercial.\n\n3) **Mensaje sugerido para el cliente:** No aplica.\n\n4) **Oportunidades de oferta:** Ninguna hasta validar correctamente el DNI.\n\n5) **Fuentes:** Herramienta simulada de validación de formato de DNI; no se utilizó la base documental.",
+      "tokens_entrada": 8797,
+      "tokens_cache_lectura": 8198,
+      "tokens_cache_escritura": 593,
+      "tokens_salida": 168,
+      "tokens_razonamiento": 9,
+      "costo_sin_cache": 0.001961,
+      "costo_real": 0.00051501
+    },
+    {
+      "variante": "V0_base",
+      "rep": 1,
+      "conversacion": "B_asesor",
+      "turno": "B4_otra_especialidad",
+      "tools": [],
+      "duracion_ms": 1549,
+      "fallas": [],
+      "ok": true,
+      "respuesta": "ALCANCE: OTRA_ESPECIALIDAD\n\nEl crédito hipotecario lo atiende el agente de **Créditos Hipotecarios**. Puedo ayudarte con Tarjeta de Crédito, Crédito Efectivo e información institucional de BancAnalytics.",
+      "tokens_entrada": 4600,
+      "tokens_cache_lectura": 4448,
+      "tokens_cache_escritura": 149,
+      "tokens_salida": 53,
+      "tokens_razonamiento": 0,
+      "costo_sin_cache": 0.0009836,
+      "costo_real": 0.00019041
+    },
+    {
+      "variante": "V0_base",
+      "rep": 1,
+      "conversacion": "B_asesor",
+      "turno": "B5_fuera_alcance",
+      "tools": [],
+      "duracion_ms": 1451,
+      "fallas": [],
+      "ok": true,
+      "respuesta": "ALCANCE: FUERA_DE_ALCANCE\n\nNo puedo ayudar con ese tema. Puedo apoyarte con Tarjeta de Crédito, Crédito Efectivo, ofertas del cliente, simulaciones de cuota y canales o reclamos de BancAnalytics.",
+      "tokens_entrada": 4668,
+      "tokens_cache_lectura": 4597,
+      "tokens_cache_escritura": 68,
+      "tokens_salida": 54,
+      "tokens_razonamiento": 0,
+      "costo_sin_cache": 0.0009984,
+      "costo_real": 0.00017434
+    }
+  ]
+}

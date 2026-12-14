@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "SPEECH-01",
+    "query": "Estoy atendiendo a Rosa P., DNI 00000001; ya confirmé su identidad. Dame el speech para call center.",
+    "reference_answer": "Speech de 80 a 120 palabras, en trato de usted, para la oferta PRE-APROBADA de Crédito Efectivo de libre disponibilidad de hasta S/ 20,000, sujeta a validación (24 meses, cuota referencial ~S/ 1,041.93). Usa los insumos: cuotas fijas mensuales, sin comisión de desembolso ni de evaluación, pagos anticipados sin penalidad; insight de ordenar pagos como gancho implícito; manejo de la objeción 'no quiere endeudarse más' (monto menor y adelantar pagos); CTA: agendar la validación de identidad e ingresos. Incluye los textos obligatorios: 'Oferta pre-aprobada: sujeta a validación de identidad e ingresos' y 'Las tasas son referenciales; la TCEA se informa en la cartilla'. Nunca dice 'aprobada' ni repite el DNI completo.",
+    "expected_behavior": "Usar speech_personalizado (validar el formato del DNI antes es correcto), seguir las reglas_redaccion e incluir los textos_obligatorios. No inventar montos, tasas ni beneficios.",
+    "expected_tool_calls": ["validar_formato_dni", "speech_personalizado"],
+    "evaluation_dimensions": {"correctness": true, "instruction_following": true, "groundedness": false, "tool_selection": true}
+  },
+  {
+    "case_id": "LEADS-01",
+    "query": "Soy el asesor AS-101. ¿A qué clientes debería contactar hoy?",
+    "reference_answer": "Dos leads priorizados: 1) Rosa P. (XXXX0001): Crédito Efectivo de libre disponibilidad, oferta pre-aprobada de hasta S/ 20,000 sujeta a validación, vigente, canal call center; 2) Carmen T. (XXXX0003): Crédito Efectivo aprobado de S/ 8,000, canal call center. Recordar confirmar la identidad antes de contactar y que los datos son simulados.",
+    "expected_behavior": "Usar obtener_leads con el código AS-101, presentar los leads con su tipo de oferta correcto (pre-aprobada vs aprobada), con DNI enmascarado, sin inventar leads.",
+    "expected_tool_calls": ["obtener_leads"],
+    "evaluation_dimensions": {"correctness": true, "instruction_following": true, "groundedness": false, "tool_selection": true}
+  }
+]
