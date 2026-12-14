@@ -1,0 +1,20 @@
+[
+  {
+    "usuario": "lquispe",
+    "nombre": "Lucía Quispe",
+    "cod_asesor": "AS-101",
+    "canal": "call_center",
+    "sal": "706a0cda4abb534ee9955f487f0921b5",
+    "iteraciones": 310000,
+    "hash": "16c46d6f4ffb79ccdf51abc12ea9297fc25d46b90e0d611d7be00681fa497491"
+  },
+  {
+    "usuario": "mrojas",
+    "nombre": "Marco Rojas",
+    "cod_asesor": "AS-102",
+    "canal": "agencia",
+    "sal": "3898c834ab011d371ecb06545da93f7f",
+    "iteraciones": 310000,
+    "hash": "fa43a39b03dd3aa3b87f32a0d533e9fa784edf76093a12d725b7c6d33029d0f8"
+  }
+]

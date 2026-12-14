@@ -19,6 +19,11 @@ dependencies = [
 ]
 
 [dependency-groups]
+# Front de la demo (demo/frontend): Streamlit + cliente HTTP de la API
+frontend = [
+    "streamlit>=1.40",
+    "httpx>=0.27",
+]
 # Monitoreo del Lab 6 (ENABLE_TELEMETRY=true): OpenTelemetry -> Application Insights
 telemetria = [
     "microsoft-opentelemetry",
@@ -42,5 +47,5 @@ notebooks = [
 
 [tool.uv]
 package = false                       # es una app, no una librería para publicar
-default-groups = ["telemetria", "notebooks"]
+default-groups = ["telemetria", "notebooks", "frontend"]
 prerelease = "if-necessary-or-explicit"  # algunos paquetes de Azure/MAF solo existen en beta/rc

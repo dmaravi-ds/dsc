@@ -1,6 +1,6 @@
 # Demo · Copiloto BancAnalytics
 
-Backend FastAPI que expone el agente final del `notebook_incremental.ipynb` (MAF + `gpt-5.6-luna` + RAG en ChromaDB + 8 tools + memoria con compactación + telemetría opcional). El front se agregará más adelante en `frontend/`.
+Backend FastAPI que expone el agente final del `notebook_incremental.ipynb` (MAF + `gpt-5.6-luna` + RAG en ChromaDB + 8 tools + memoria con compactación + telemetría opcional). Front en Streamlit en `frontend/`.
 
 ## Cómo levantarlo
 Las dependencias se gestionan con [uv](https://docs.astral.sh/uv/) (`pyproject.toml` + `uv.lock` en la raíz del repo). Desde la raíz:
@@ -9,6 +9,11 @@ uv sync                                    # crea/actualiza .venv exactamente co
 az login                                   # DefaultAzureCredential, sin API keys
 uv run uvicorn demo.backend.main:app --reload
 ```
+Front (en otra terminal, con el backend arriba):
+```bash
+cd demo/frontend
+uv run streamlit run app.py                # http://localhost:8501 · BACKEND_URL por defecto http://localhost:8000
+```
 
 Grupos de dependencias (`pyproject.toml`):
 | Grupo | Para qué | Instalación |
@@ -16,6 +21,7 @@ Grupos de dependencias (`pyproject.toml`):
 | base | backend de la demo (MAF, ChromaDB, FastAPI) | siempre |
 | `telemetria` | OpenTelemetry → Application Insights | por defecto |
 | `notebooks` | notebooks de los labs (pandas, pypdf, ipykernel, SDKs de Azure AI) | por defecto |
+| `frontend` | front de la demo (Streamlit, httpx) | por defecto |
 
 Solo lo necesario para la demo: `uv sync --no-default-groups`. Agregar una dependencia: `uv add paquete` (o `uv add --group notebooks paquete`).
 La documentación interactiva queda en http://localhost:8000/docs.
@@ -55,7 +61,14 @@ backend/
   costos.py      costo por tokens
   servicio.py    un turno del copiloto (ejecutar_agente, celda 81)
   main.py        API FastAPI
-frontend/        (pendiente)
+frontend/
+  app.py              entrada: login → atención; logout borra las sesiones del asesor
+  api.py              cliente HTTP del backend (resumen, sesiones, chat, logout)
+  auth.py             login de demo: usuarios_demo.json solo guarda sal + hash PBKDF2
+  marca.py            paleta, logo, Kuri y estilos
+  vistas/login.py     pantalla de ingreso
+  vistas/atencion.py  cliente, 2 ofertas, speech (solo la principal), características, chat
+  .streamlit/         tema con la paleta de la marca
 ```
 
 ## Decisiones
